@@ -134,7 +134,7 @@ function load(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function rid(n){var s='',a='BCDFGHJKLMNPQRSTVWXZ',r=new Uint32Array(n);crypto.getRandomValues(r);for(var i=0;i<n;i++)s+=a[r[i]%a.length];return s;}
 /* ---------- live link: small MQTT client, several public relays at once ---------- */
-var RELAYS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+var RELAYS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
 if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var dev=new URLSearchParams(location.search).get('relay');if(dev)RELAYS=dev.split(',');}
 function Link(subTopic,pubTopic,onMsg){
   var enc=new TextEncoder(),dec=new TextDecoder(),socks=[],self={up:0};
