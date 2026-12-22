@@ -263,7 +263,7 @@ function startTV(){
     G.phase='reveal';tune(any?[523,659,784,1047]:[330,262,196],any?'triangle':'sawtooth');
   }
   function next(){
-    if(G.phase==='lobby'){if(!G.teams.length)return;G.phase='rules';}
+    if(G.phase==='lobby'){if(!G.teams.length){var nd=$('#need');nd.hidden=false;nd.scrollIntoView({block:'center'});return;}G.phase='rules';}
     else if(G.phase==='rules')ask();
     else if(G.phase==='peek')return;
     else if(G.phase==='ask'){G.phase='late';G.ends=Date.now()+1200;}
@@ -276,7 +276,7 @@ function startTV(){
   function pub(){
     return {t:'st',s:Date.now(),ph:G.phase,q:G.qi,left:Math.max(0,G.ends-Date.now()),lv:G.lives,host:G.host,sv:G.saved?1:0,win:G.phase==='end'&&G.teams.length?ranked()[0].id:0,tm:G.teams.map(function(t){return [t.id,t.name,t.b,t.pass,t.did,G.phase==='reveal'||G.phase==='end'?t.res:'',t.right];})};
   }
-  function update(){G.at=Date.now();save(KEY,G);draw();link.send(pub());}
+  function update(){if(G.teams.length&&$('#need'))$('#need').hidden=true;G.at=Date.now();save(KEY,G);draw();link.send(pub());}
   function draw(){
     var q=Q[G.qi],ph=G.phase==='late'?'ask':G.phase,k=[ph,G.qi,G.lives,G.host].join(),M=$('#main');
     if(k!==last){
@@ -284,7 +284,7 @@ function startTV(){
       $('#ttl').textContent=q&&ph!=='end'?(G.qi+1)+'. '+q.n:'Last Cracker Standing';
       if(ph==='lobby'){
         var base=location.href.split('#')[0],pic=/^http/.test(base)?qr(base+'#'+G.code):null;
-        M.innerHTML='<div class="lobby">'+(pic?'<div class="qr">'+pic+'</div>':'<div class="vis">This page needs to be online for phones to join.</div>')+'<div><h2>Scan to join, or go to</h2><p class="sub" style="overflow-wrap:anywhere"><b>'+esc(base.replace(/^https?:\/\//,''))+'</b> and enter</p><div class="code">'+G.code+'</div><p class="sub">'+(G.host?'A phone is running the show.':'Tick “run the show” on one phone, or use the buttons below.')+' Each team gets '+G.lives+(G.lives===1?' bauble.':' baubles.')+'</p></div></div>';
+        M.innerHTML='<div class="lobby">'+(pic?'<div class="qr">'+pic+'</div>':'<div class="vis">This page needs to be online for phones to join.</div>')+'<div><h2>Scan to join, or go to</h2><p class="sub" style="overflow-wrap:anywhere"><b>'+esc(base.replace(/^https?:\/\//,''))+'</b> and enter</p><div class="code">'+G.code+'</div><p class="sub">'+(G.host?'A phone is running the show.':'Tick “run the show” on one phone, or use the buttons below.')+' Each team gets '+G.lives+(G.lives===1?' bauble.':' baubles.')+'</p><p class="warn sub" id="need" hidden>No teams yet. Scan the code with a different phone, or open this page there and type '+G.code+', then pick a team name.</p></div></div>';
       }else if(ph==='rules'){
         M.innerHTML='<div style="width:100%"><h2>Sixteen crackers. Each one harder than the last.</h2><div class="rules"><div><b>Get it wrong</b>and you smash a bauble. Lose them all and you’re out in the snow.</div><div><b>One mince pie each</b>Eat it to skip a cracker safely. You can’t use it on the last one.</div><div><b>All wrong?</b>If no team left in gets it right, nobody loses a bauble.</div></div></div>';
       }else if(ph==='peek'){
