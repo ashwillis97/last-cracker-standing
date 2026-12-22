@@ -7,78 +7,101 @@
 <meta name="description" content="A Christmas game show for the TV. Teams join on their phones and think their way up sixteen crackers.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
-:root{--berry:#8c1238;--deep:#5f0a26;--paper:#fff3df;--ink:#33101c;--gold:#ffc145;--mint:#a8ecd0;--red:#e5383b}
+/* Gold = the thing to look at or press. Mint = right. Red = wrong. Paper = where the puzzle lives. */
+:root{--berry:#8c1238;--deep:#5f0a26;--paper:#fff3df;--line:#e3cfae;--ink:#33101c;--gold:#ffc145;--mint:#a8ecd0;--red:#d62839;--r:4px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--berry);color:var(--paper);font:500 17px/1.45 Figtree,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
 h1,h2,.big{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0}
 p{margin:0}
 button,input{font:inherit}
-button{cursor:pointer;border:0;border-radius:14px;background:var(--gold);color:var(--ink);font-weight:800;padding:14px 20px;min-height:48px}
+button{cursor:pointer;border:0;border-radius:var(--r);background:var(--gold);color:var(--ink);font-weight:800;padding:14px 20px;min-height:48px}
 button:focus-visible,input:focus-visible{outline:4px solid var(--mint);outline-offset:2px}
 button.quiet{background:var(--deep);color:var(--paper)}
 button:disabled{opacity:.5}
 [hidden]{display:none!important}
 svg{display:block;max-width:100%}
+/* the cracker: join code and every answer */
+.crk{display:inline-block;background:var(--gold);color:var(--ink);font-family:"Lilita One","Arial Black",sans-serif;line-height:1.15;text-align:center;padding:.08em .62em;clip-path:polygon(0 0,.42em 16%,.42em 0,calc(100% - .42em) 0,calc(100% - .42em) 16%,100% 0,100% 100%,calc(100% - .42em) 84%,calc(100% - .42em) 100%,.42em 100%,.42em 84%,0 100%)}
 /* phone */
-.phone{max-width:520px;margin:0 auto;padding:20px 18px 170px}
-.phone h1{font-size:38px}.phone h2{font-size:27px;margin-bottom:12px}
+.phone{max-width:520px;margin:0 auto;padding:20px 18px 190px}
+.phone h1{font-size:38px}.phone h2{font-size:27px;margin-bottom:14px}
 .stack>*+*{margin-top:14px}
-.field{width:100%;padding:15px;border-radius:14px;border:3px solid transparent;background:var(--paper);color:var(--ink);font-size:20px;font-weight:700}
+.field{width:100%;padding:15px;border-radius:var(--r);border:0;background:var(--paper);color:var(--ink);font-size:20px;font-weight:700}
 .wide{width:100%}
 label.tick{display:flex;align-items:center;padding:12px 0}label.tick input{width:26px;height:26px;margin:0 12px 0 0;flex:none}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-weight:800}
-.card{background:var(--paper);color:var(--ink);border-radius:20px;padding:18px}
-.opts{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px}
-.opts button{background:var(--paper);min-height:64px;font-size:18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;grid-gap:8px}
+.opts button{background:var(--paper);min-height:62px;font-size:18px}
 .opts button.on{background:var(--mint)}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);grid-gap:.4em}
-.grid>*{background:var(--deep);border-radius:10px;padding:3px;min-height:0}
-.verdict{border-radius:24px;padding:34px 20px;text-align:center;background:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);grid-gap:.35em}
+.grid>*{background:var(--deep);border-radius:var(--r);padding:3px;min-height:0}
+.verdict{margin:0 -18px;padding:26px 18px;background:var(--deep)}
 .verdict.yes{background:var(--mint);color:var(--ink)}.verdict.no{background:var(--red);color:#fff}
-.verdict .big{font-size:42px;margin-bottom:10px}
-.hostbar{position:fixed;left:0;right:0;bottom:0;background:var(--deep);padding:12px 16px 18px;box-shadow:0 -4px 0 var(--gold)}
+.verdict .big{font-size:40px;margin-bottom:6px}
+.phone .vis{margin:0 -18px 16px;padding:18px;font-size:17px}.phone .vis svg{max-height:230px;width:100%}
+.hostbar{position:fixed;left:0;right:0;bottom:0;background:var(--deep);padding:12px 16px 18px;border-top:1px solid var(--berry);max-height:45vh;overflow-y:auto}
 .hostbar .in{max-width:488px;margin:auto}
-.mini{display:flex;flex-wrap:wrap;margin:8px -4px 0}.mini button{margin:4px;padding:8px 12px;min-height:44px;font-size:14px}
-.note{font-size:15px}
-.warn{background:var(--gold);color:var(--ink);padding:10px 14px;border-radius:12px;font-weight:700}
-.stop{width:220px;height:220px;border-radius:50%;font:400 38px "Lilita One",sans-serif;display:block;margin:20px auto;background:var(--gold)}
+.mini{display:flex;flex-wrap:wrap;margin:8px -4px 0}.mini button{margin:4px;padding:8px 12px;min-height:44px;font-size:15px}.mini button.quiet{background:var(--berry)}
+.note{font-size:16px}
+.warn{background:var(--paper);color:var(--ink);padding:12px 14px;font-weight:700}
+.stop{width:220px;height:220px;border-radius:50%;font:400 38px "Lilita One",sans-serif;display:block;margin:20px auto}
 /* tv */
-.tv{background:radial-gradient(circle at 31% 40%,rgba(255,255,255,.16) 0 .7vh,transparent .9vh),radial-gradient(circle at 62% 21%,rgba(255,255,255,.16) 0 .35vh,transparent .8vh),radial-gradient(circle at 52% 72%,rgba(255,255,255,.22) 0 .35vh,transparent .8vh),radial-gradient(circle at 67% 70%,rgba(255,255,255,.22) 0 .5vh,transparent .8vh),radial-gradient(circle at 14% 35%,rgba(255,255,255,.16) 0 .35vh,transparent .9vh),radial-gradient(circle at 35% 26%,rgba(255,255,255,.16) 0 .5vh,transparent .9vh),radial-gradient(circle at 81% 95%,rgba(255,255,255,.22) 0 .35vh,transparent .9vh),radial-gradient(circle at 86% 51%,rgba(255,255,255,.3) 0 .35vh,transparent .8vh),radial-gradient(circle at 32% 62%,rgba(255,255,255,.22) 0 .35vh,transparent .9vh),radial-gradient(circle at 1% 39%,rgba(255,255,255,.3) 0 .7vh,transparent .9vh),radial-gradient(circle at 98% 67%,rgba(255,255,255,.16) 0 .5vh,transparent .9vh),radial-gradient(circle at 77% 38%,rgba(255,255,255,.22) 0 .5vh,transparent .8vh),radial-gradient(circle at 30% 41%,rgba(255,255,255,.22) 0 .35vh,transparent .8vh),radial-gradient(circle at 6% 61%,rgba(255,255,255,.3) 0 .5vh,transparent .9vh),radial-gradient(circle at 90% 45%,rgba(255,255,255,.16) 0 .7vh,transparent .8vh),radial-gradient(circle at 9% 54%,rgba(255,255,255,.16) 0 .7vh,transparent .9vh),radial-gradient(circle at 36% 25%,rgba(255,255,255,.22) 0 .5vh,transparent .9vh),radial-gradient(circle at 82% 73%,rgba(255,255,255,.16) 0 .5vh,transparent .8vh),radial-gradient(circle at 8% 92%,rgba(255,255,255,.16) 0 .5vh,transparent .8vh),radial-gradient(circle at 16% 44%,rgba(255,255,255,.16) 0 .5vh,transparent .9vh),radial-gradient(circle at 4% 7%,rgba(255,255,255,.22) 0 .7vh,transparent .8vh),radial-gradient(circle at 37% 96%,rgba(255,255,255,.3) 0 .5vh,transparent .8vh),radial-gradient(circle at 42% 38%,rgba(255,255,255,.22) 0 .35vh,transparent .9vh),radial-gradient(circle at 80% 89%,rgba(255,255,255,.16) 0 .5vh,transparent .8vh),radial-gradient(circle at 57% 39%,rgba(255,255,255,.16) 0 .5vh,transparent .9vh),radial-gradient(circle at 77% 22%,rgba(255,255,255,.22) 0 .7vh,transparent .8vh),radial-gradient(circle at 47% 7%,rgba(255,255,255,.22) 0 .35vh,transparent .9vh),radial-gradient(circle at 47% 39%,rgba(255,255,255,.3) 0 .35vh,transparent .9vh),radial-gradient(circle at 27% 56%,rgba(255,255,255,.16) 0 .35vh,transparent .8vh),radial-gradient(circle at 8% 9%,rgba(255,255,255,.3) 0 .35vh,transparent .8vh),radial-gradient(circle at 78% 7%,rgba(255,255,255,.3) 0 .5vh,transparent .8vh),radial-gradient(circle at 42% 6%,rgba(255,255,255,.16) 0 .7vh,transparent .9vh),radial-gradient(circle at 53% 85%,rgba(255,255,255,.16) 0 .5vh,transparent .8vh),radial-gradient(circle at 31% 58%,rgba(255,255,255,.22) 0 .5vh,transparent .8vh),radial-gradient(circle at 29% 55%,rgba(255,255,255,.22) 0 .35vh,transparent .9vh),radial-gradient(circle at 28% 65%,rgba(255,255,255,.16) 0 .35vh,transparent .8vh),radial-gradient(circle at 33% 34%,rgba(255,255,255,.16) 0 .7vh,transparent .8vh),radial-gradient(circle at 99% 31%,rgba(255,255,255,.22) 0 .5vh,transparent .8vh)}
-.tv{height:100vh;min-height:480px;display:flex;flex-direction:column;padding:3vh 3vw 2.4vh;font-size:2.4vh;overflow:hidden}
-.tv header{display:flex;align-items:center;justify-content:space-between;height:9vh;flex:none}
+.tv{height:100vh;min-height:480px;display:flex;flex-direction:column;font-size:2.4vh;overflow:hidden}
+.tv header{display:flex;align-items:center;justify-content:space-between;height:12vh;padding:0 3vw;flex:none}
 .tv header .big{font-size:4.6vh}
-.clock{width:15vh;text-align:center;font:400 7vh/9vh "Lilita One",sans-serif;background:var(--paper);color:var(--ink);border-radius:2vh}
-.clock.hot{background:var(--red);color:#fff}
-#main{flex:1;display:flex;align-items:center;min-height:0;padding:2vh 0}
-.two{display:grid;grid-template-columns:1fr 1fr;grid-gap:4vw;align-items:center;width:100%}
-.tv h2{font-size:5.4vh;line-height:1.12}
+.clock{font:400 9vh/1 "Lilita One",sans-serif;min-width:12vh;text-align:right}
+.clock.hot{color:var(--gold)}
+#main{flex:1;min-height:0;display:grid;align-items:center}
+.solo{padding:0 3vw}
+.two{display:grid;grid-template-columns:1fr 1fr;height:100%;width:100%;min-height:0}
+.two>.say{padding:2vh 3vw;align-self:center}
+.tv h2{font-size:5.6vh;line-height:1.12}
 .tv .sub{font-size:3vh;margin-top:2vh}
-.vis{background:var(--paper);color:var(--ink);border-radius:3vh;padding:3vh;font-size:3.2vh}
-.vis svg{max-height:47vh;margin:auto;width:100%}
-.phone .vis{border-radius:18px;padding:14px;font-size:17px;margin-bottom:14px}.phone .vis svg{max-height:230px;width:100%}
-.chips{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;padding:.5em 0}
-.chips span{background:var(--berry);color:#fff;border-radius:.5em;padding:.3em .6em;margin:.18em;font-weight:800}
-.chips span.g{background:#176b4d}.chips span.o{background:var(--gold);color:var(--ink)}.chips b{padding:0 .3em}
+.vis{background:var(--paper);color:var(--ink)}
+.tv .vis{padding:2.4vh 3vw;font-size:3.4vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.tv .vis.dark{background:var(--deep)}.tv .vis.dark .grid>*{padding:.3vh}
+.tv .vis svg{max-height:52vh;margin:auto;width:100%}.tv .vis .grid svg{max-height:12vh}
+.chips{display:flex;flex-wrap:wrap;align-items:center;padding:.35em 0}
+.chips span{background:var(--berry);color:#fff;border-radius:var(--r);padding:.25em .5em;margin:.14em;font-weight:800}
+.chips span.g{background:#176b4d}.chips span.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.chips b{padding:0 .3em}
+.names{font:400 5vh/1.35 "Lilita One",sans-serif;margin-top:3vh;color:var(--paper)}.names span{display:inline-block;margin-right:4vw}
 .alpha{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font:400 1.7em/1.5 "Lilita One",sans-serif}
-.lines{text-align:center;font:400 1.6em/1.45 "Lilita One",sans-serif}
-.lake{border-top:4px solid #2a7fa5;color:#2a7fa5;opacity:.45;margin-top:.1em;padding-top:.1em}
-.items{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.items i{font-style:normal;font-size:2.6em;line-height:1.25;display:block}.items span{font-weight:800}
-.teams{display:flex;flex-wrap:wrap;justify-content:center;flex:none;margin:0 -.4vw}
-.team{background:var(--deep);border-radius:1.4vh;padding:.9vh 1.2vw;margin:.5vh .4vw;font-weight:800;display:flex;align-items:center}
-.team.in{background:var(--gold);color:var(--ink)}.team.yes{background:var(--mint);color:var(--ink)}.team.no{background:var(--red);color:#fff}.team.out{opacity:.6}
-.baubles{display:inline-flex;margin-left:.6em}.baubles i{width:.8em;height:.8em;border-radius:50%;background:var(--red);border:.1em solid #fff;margin-left:.18em}.baubles i.x{background:transparent;opacity:.4}
-.ladder{display:grid;grid-template-columns:repeat(16,1fr);grid-gap:.6vw;flex:none;margin-top:1.6vh}
-.ladder i{height:2vh;background:var(--deep);clip-path:polygon(0 0,18% 28%,82% 28%,100% 0,100% 100%,82% 72%,18% 72%,0 100%)}
-.ladder i.done{background:var(--mint)}.ladder i.now{background:var(--gold);transform:scaleY(1.7)}
-.lobby{display:grid;grid-template-columns:auto 1fr;grid-gap:5vw;align-items:center;width:100%}
-.qr{background:#fff;padding:2vh;border-radius:3vh;width:46vh;height:46vh}.qr svg{width:100%;height:100%}
-.code{display:inline-block;background:var(--gold);color:var(--ink);font:400 14vh/1.15 "Lilita One",sans-serif;padding:0 3vw;letter-spacing:.08em;margin:2vh 0;clip-path:polygon(0 0,7% 16%,7% 0,93% 0,93% 16%,100% 0,100% 100%,93% 84%,93% 100%,7% 100%,7% 84%,0 100%)}
-.tv .ctl{display:flex;align-items:center;justify-content:space-between;flex:none;margin-top:1.4vh}.tv .ctl button{padding:1vh 1.6vw;min-height:5vh;margin-left:.8vw}
-.rank{width:100%;max-width:70vw;margin:auto;text-align:center}.rank h2{font-size:12vh;color:var(--gold);overflow-wrap:anywhere}.rank ol{list-style:none;margin:3vh auto 0;padding:0;columns:2;text-align:left}.rank li{background:var(--deep);border-radius:1.4vh;margin-bottom:1vh;padding:1vh 1.4vw;font-weight:800;break-inside:avoid}
-.rules{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:2vw;margin-top:4vh}.rules div{background:var(--paper);color:var(--ink);border-radius:2.4vh;padding:3vh 1.6vw;font-size:2.9vh}.rules b{display:block;font:400 4.4vh/1.1 "Lilita One",sans-serif;margin-bottom:1vh}
-@media (prefers-reduced-motion:no-preference){.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.8)}}}
-@media (max-width:700px){.tv{height:auto;min-height:100vh}.two,.lobby,.rules{grid-template-columns:1fr}.rank ol{columns:1}.tv .ctl{flex-wrap:wrap}}
+.lines{font:400 1.6em/1.45 "Lilita One",sans-serif}
+.items{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:.5em;text-align:center;font-weight:800}
+.tv .items svg{height:10.5vh}.phone .vis .items svg{height:52px}
+/* working out */
+.wrk .why{font-weight:800;margin-bottom:.7em}
+.tv .wrk{font-size:2.9vh;line-height:1.35}.tv .wrk svg{max-height:36vh}.tv .wrk .pair svg{max-height:27vh}.tv .wrk .items svg{height:7.5vh}.tv .wrk .grid svg{height:8vh}
+.wrk ol{margin:0;padding:0 0 0 1.4em}.wrk li{padding:.16em 0}
+.wrk table{border-collapse:collapse;width:100%}.wrk td,.wrk th{text-align:left;padding:.3em .5em .3em 0;border-bottom:1px solid var(--line);vertical-align:top}.wrk th{font-weight:800}
+.wrk mark{background:var(--gold);color:var(--ink);padding:0 .12em}
+.wrk .hit{background:var(--mint)}
+.wrk .end{font-weight:800;margin-top:.7em}
+.doors{display:grid;grid-template-columns:repeat(6,1fr);grid-gap:.25em;text-align:center;font:400 1.35em/1.5 "Lilita One",sans-serif}.doors>*{box-shadow:inset 0 0 0 1px var(--line)}.doors .off{color:#8a6f62}
+.shift{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font:400 1.9em/1.25 "Lilita One",sans-serif}.shift small{font:700 .5em/1.3 Figtree,sans-serif}
+.wrk td .big,.wrk th .big{font-size:1.25em;font-weight:400}
+.flip{display:inline-block;transform:scaleY(-1)}
+.pair{display:grid;grid-template-columns:1fr 1fr;grid-gap:1em;text-align:center;font-weight:800}
+.count{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:.35em .9em}.count>*{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);font-weight:800;padding:.1em .2em}
+.grid .fade{opacity:.35}
+/* tv footer */
+.foot{padding:1.4vh 3vw 2vh;flex:none}
+.teams{display:flex;flex-wrap:wrap;margin:0 -.4vw}
+.team{background:var(--deep);border-radius:var(--r);padding:.8vh 1vw;margin:.4vh .4vw;font-weight:800;display:flex;align-items:center}
+.team.in{background:var(--paper);color:var(--ink)}.team.yes{background:var(--mint);color:var(--ink)}.team.no{background:var(--red);color:#fff}.team.out{background:transparent;box-shadow:inset 0 0 0 2px var(--deep);color:var(--paper)}.team.out.yes{color:var(--mint)}
+.teams.many .team{font-size:2vh;padding:.35vh .7vw;margin:.25vh .3vw}
+.baubles{display:inline-flex;margin-left:.6em}.baubles i{width:.8em;height:.8em;border-radius:50%;background:var(--red);border:.12em solid #fff;margin-left:.18em}.team.yes .baubles i,.team.in .baubles i{border-color:var(--ink)}.team.no .baubles i{background:#fff}.baubles i.x,.team.no .baubles i.x{background:transparent;opacity:.45}
+.ladder{display:grid;grid-template-columns:repeat(16,1fr);grid-gap:.6vw;margin-top:1.4vh}
+.ladder i{height:1.8vh;background:var(--deep);clip-path:polygon(0 0,18% 28%,82% 28%,100% 0,100% 100%,82% 72%,18% 72%,0 100%)}
+.ladder i.done{background:var(--paper)}.ladder i.now{background:var(--gold)}
+.lobby{display:grid;grid-template-columns:auto 1fr;grid-gap:4vw;align-items:center;padding:0 3vw}
+.qr{background:#fff;width:58vh;height:58vh}.qr svg{width:100%;height:100%}
+.code{font-size:17vh;letter-spacing:.06em;margin:2.4vh 0}
+.tv .ctl{display:flex;align-items:center;justify-content:space-between;margin-top:1.2vh}.tv .ctl button{padding:.9vh 1.4vw;min-height:5vh;margin-left:.6vw}
+.rules{margin-top:4vh;border-top:2px solid var(--deep)}.rules div{display:grid;grid-template-columns:26vw 1fr;align-items:baseline;padding:2.6vh 0;border-bottom:2px solid var(--deep);font-size:3.4vh}.rules b{font:400 5vh/1.1 "Lilita One",sans-serif}
+.rank{padding:0 3vw;display:grid;grid-template-columns:3fr 2fr;grid-gap:4vw;align-items:center}.rank .crk{font-size:11vh;margin-top:2vh;overflow-wrap:anywhere}.rank ol{margin:0;padding:0;list-style:none}.rank li{display:flex;justify-content:space-between;padding:1vh 0;border-bottom:2px solid var(--deep);font-weight:800;font-size:2.8vh}
+@media (max-width:700px){.tv{height:auto;min-height:100vh}.two,.lobby,.rank{grid-template-columns:1fr}.qr{width:80vw;height:80vw}.rules div{grid-template-columns:1fr}.tv .ctl{flex-wrap:wrap}.rank{padding:20px}.code{font-size:22vw}.tv .vis{padding:20px}}
 </style>
 </head>
 <body>
@@ -87,35 +110,71 @@ label.tick{display:flex;align-items:center;padding:12px 0}label.tick input{width
 'use strict';
 /* ---------- puzzles ---------- */
 function snowman(left){
-  return '<svg viewBox="0 0 60 70"><circle cx="30" cy="50" r="17" fill="#fff"/><circle cx="30" cy="25" r="12" fill="#fff"/><path d="M18 14h24M23 14V4h14v10z" stroke="#33101c" stroke-width="3" fill="#33101c"/><circle cx="26" cy="22" r="1.8"/><circle cx="34" cy="22" r="1.8"/><path d="'+(left?'M30 25v5L15 28z':'M30 25v5l15-2z')+'" fill="#ff8a1f"/><circle cx="30" cy="45" r="2"/><circle cx="30" cy="53" r="2"/></svg>';
+  return '<svg viewBox="0 0 60 70"><circle cx="30" cy="50" r="17" fill="#fff"/><circle cx="30" cy="25" r="12" fill="#fff"/><path d="M18 14h24M23 14V4h14v10z" stroke="#ffc145" stroke-width="3" fill="#ffc145"/><circle cx="26" cy="22" r="1.8"/><circle cx="34" cy="22" r="1.8"/><path d="'+(left?'M30 25v5L15 28z':'M30 25v5l15-2z')+'" fill="#ff8a1f"/><circle cx="30" cy="45" r="2"/><circle cx="30" cy="53" r="2"/></svg>';
 }
-function parcels(){
+function parcels(num){
   var P=[['D',20,20,'#d62839'],['A',95,65,'#176b4d'],['F',180,20,'#ffc145'],['B',250,80,'#2a7fa5'],['E',170,140,'#8c1238'],['C',75,160,'#e88d2a']];
-  return '<svg viewBox="0 0 390 262">'+P.map(function(p){return '<rect x="'+p[1]+'" y="'+p[2]+'" width="120" height="90" rx="4" fill="'+p[3]+'" stroke="#fff3df" stroke-width="5"/><text x="'+(p[1]+50)+'" y="'+(p[2]+58)+'" font-size="36" font-weight="800" text-anchor="middle" fill="'+(p[0]==='F'?'#33101c':'#fff')+'">'+p[0]+'</text>';}).join('')+'</svg>';
+  return '<svg viewBox="0 0 390 262">'+P.map(function(p,i){return '<rect x="'+p[1]+'" y="'+p[2]+'" width="120" height="90" rx="4" fill="'+p[3]+'" stroke="#fff3df" stroke-width="5"/><text x="'+(p[1]+50)+'" y="'+(p[2]+58)+'" font-size="36" font-weight="800" text-anchor="middle" fill="'+(p[0]==='F'?'#33101c':'#fff')+'">'+(num===true?i+1:p[0])+'</text>';}).join('')+'</svg>';
 }
-function clockFace(){
-  var t='';for(var i=0;i<12;i++)t+='<path d="M100 '+(i%3?20:17)+'V30" stroke="#33101c" stroke-width="'+(i%3?3:7)+'" transform="rotate('+i*30+' 100 100)"/>';
-  return '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#fff" stroke="#ffc145" stroke-width="12"/>'+t+'<path d="M100 100V58" stroke="#8c1238" stroke-width="10" stroke-linecap="round" transform="rotate(245 100 100)"/><path d="M100 100V34" stroke="#33101c" stroke-width="6" stroke-linecap="round" transform="rotate(60 100 100)"/><circle cx="100" cy="100" r="7"/></svg>';
+function clockFace(real){
+  var t='',i,n=real===true,h=n?115:245,m=n?300:60;
+  for(i=0;i<12;i++)t+=n?'<text x="'+(100+72*Math.sin(i*Math.PI/6))+'" y="'+(107-72*Math.cos(i*Math.PI/6))+'" font-size="19" font-weight="800" text-anchor="middle" fill="#33101c">'+(i||12)+'</text>':'<path d="M100 '+(i%3?20:17)+'V30" stroke="#33101c" stroke-width="'+(i%3?3:7)+'" transform="rotate('+i*30+' 100 100)"/>';
+  return '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#fff" stroke="#8c1238" stroke-width="10"/>'+t+'<path d="M100 100V62" stroke="#8c1238" stroke-width="10" stroke-linecap="round" transform="rotate('+h+' 100 100)"/><path d="M100 100V'+(n?46:34)+'" stroke="#33101c" stroke-width="6" stroke-linecap="round" transform="rotate('+m+' 100 100)"/><circle cx="100" cy="100" r="7"/></svg>';
 }
 function chips(rows){return rows.map(function(r){return '<div class="chips">'+r.map(function(c){return c==='='?'<b>balances</b>':'<span class="'+({Pudding:'',Pie:'o',Turkey:'g'}[c]||'')+'">'+c+'</span>';}).join('')+'</div>';}).join('');}
-function items(){return '<div class="items">'+[['🧦','Sock'],['🔔','Bell'],['🕯️','Candle'],['🧸','Teddy'],['🍊','Orange'],['🥁','Drum'],['🚂','Train'],['🎸','Guitar'],['🤖','Robot']].map(function(x){return '<div><i>'+x[0]+'</i><span>'+x[1]+'</span></div>';}).join('')+'</div>';}
+var ART={
+Sock:'<path d="M20 12h20v20l11 9c7 7-2 17-11 12L20 40z" fill="#d62839"/><path d="M17 5h26v9H17z" fill="#fff"/>',
+Bell:'<circle cx="30" cy="49" r="6" fill="#33101c"/><path d="M30 7c-12 0-14 12-14 23L9 44h42l-7-14c0-11-2-23-14-23z" fill="#ffc145"/>',
+Candle:'<path d="M30 3c8 9 7 15 0 16-7-1-8-7 0-16z" fill="#ffc145"/><path d="M22 24h16v31H22z" fill="#d62839"/><path d="M30 19v5"/>',
+Teddy:'<circle cx="16" cy="15" r="8" fill="#b9783f"/><circle cx="44" cy="15" r="8" fill="#b9783f"/><circle cx="30" cy="31" r="22" fill="#b9783f"/><ellipse cx="30" cy="39" rx="9" ry="7" fill="#fff3df"/><path d="M30 37v5"/><circle cx="22" cy="27" r="1.6"/><circle cx="38" cy="27" r="1.6"/>',
+Orange:'<circle cx="30" cy="34" r="21" fill="#f08a24"/><path d="M30 13c2-9 11-10 15-8-1 7-8 11-15 8z" fill="#176b4d"/>',
+Drum:'<path d="M8 20v26c0 12 44 12 44 0V20z" fill="#d62839"/><path d="M8 24l11 28 11-26 11 26 11-28" fill="none"/><ellipse cx="30" cy="20" rx="22" ry="8" fill="#fff"/>',
+Train:'<path d="M34 10h20v34H34z" fill="#d62839"/><path d="M6 24h28v20H6z" fill="#176b4d"/><path d="M11 10h9v14h-9z" fill="#ffc145"/><path d="M39 16h10v10H39z" fill="#fff"/><circle cx="16" cy="48" r="7" fill="#fff"/><circle cx="44" cy="48" r="7" fill="#fff"/>',
+Guitar:'<path d="M27 3h6v28h-6z" fill="#33101c"/><circle cx="30" cy="29" r="10" fill="#f08a24"/><circle cx="30" cy="44" r="14" fill="#f08a24"/><circle cx="30" cy="38" r="5" fill="#33101c"/><path d="M23 49h14"/>',
+Robot:'<path d="M30 3v8"/><path d="M14 11h32v20H14z" fill="#2a7fa5"/><path d="M18 35h24v20H18z" fill="#2a7fa5"/><circle cx="23" cy="20" r="3" fill="#fff"/><circle cx="37" cy="20" r="3" fill="#fff"/><path d="M23 27h14M12 38v12M48 38v12"/>'};
+function items(){return '<div class="items">'+Object.keys(ART).map(function(n){return '<div><svg viewBox="0 0 60 60" stroke="#33101c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">'+ART[n]+'</svg>'+n+'</div>';}).join('')+'</div>';}
+/* ---------- working out ---------- */
+function table(rows,hit){return '<table>'+rows.map(function(x,i){return '<tr'+(i===hit?' class="hit"':'')+'>'+x.map(function(c,j){return j?'<td>'+c+'</td>':'<th>'+c+'</th>';}).join('')+'</tr>';}).join('')+'</table>';}
+function list(a){return '<ol>'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>';}
+function end(t){return '<p class="end">'+t+'</p>';}
+function web(){var p=[],o='',i,j;for(i=0;i<6;i++)p.push([100+84*Math.sin(i*Math.PI/3),100-84*Math.cos(i*Math.PI/3)]);for(i=0;i<6;i++)for(j=i+1;j<6;j++)o+='<path d="M'+p[i]+'L'+p[j]+'" stroke="#d62839" stroke-width="3"/>';p.forEach(function(c){o+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="11" fill="#33101c"/>';});return '<svg viewBox="0 0 200 200">'+o+'</svg>';}
+var WORK=[
+function(){var g='';for(var i=0;i<24;i++)g+='<div class="'+(i===15?'':'fade')+'"'+(i===15?' style="background:#176b4d"':'')+'>'+snowman(i===15)+'</div>';return ['Follow the carrots.','<div class="grid">'+g+'</div>'+end('23 carrots point right. His points left.')];},
+function(){return ['Here’s everything that was under the tree.',items()+end('Drum, orange, bell, robot and candle are all here. There’s no football.')];},
+function(){return ['Fill the gaps in the alphabet.','<div class="doors">'+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function(l){return '<span class="off">'+('DELS'.indexOf(l)>=0?'<mark>'+l+'</mark>':l)+'</span>';}).join('')+'</div>'+end('Missing: D, E, L, S. Shuffle them and you get SLED.')];},
+function(){var d='';for(var i=1;i<25;i++)d+='<span'+(String(i).indexOf('2')<0?' class="off"':'')+'>'+String(i).replace(/2/g,'<mark>2</mark>')+'</span>';return ['Count every 2, not every door with a 2.','<div class="doors">'+d+'</div>'+end('Six doors have one 2 (2, 12, 20, 21, 23, 24). Door 22 has two. 6 + 2 = 8.')];},
+function(){return ['In SANTA → TBOUB, S became T and A became B. Each letter moves on by one, so go back one.','<div class="shift">'+'TMFJHI'.split('').map(function(c){return '<span>'+c+'</span>';}).join('')+'<small>back 1</small><small>back 1</small><small>back 1</small><small>back 1</small><small>back 1</small><small>back 1</small>'+'SLEIGH'.split('').map(function(c){return '<span><mark>'+c+'</mark></span>';}).join('')+'</div>'];},
+function(){return ['Here’s each sign beside its reflection.',table(['SNOW','COOKIE','HOLLY','TOAST'].map(function(w,i){return ['<span class="big">'+w+'</span>','<span class="big flip">'+w+'</span>',['The W turns into an M','Exactly the same','The L and Y flip over','The T and A flip over'][i]];}),1)+end('C, O, K, I and E each have a matching top and bottom half.')];},
+function(){return ['It’s hidden across two words. Ignore the space.','<div class="lines">Uncle Mar<mark>tin</mark> <mark>sel</mark>fies his way through every party.</div>'+end('tin + sel = TINSEL')];},
+function(t){return ['Anything from 10.5 to 13.5 seconds was safe.',t&&t.length>6?'<div class="count" style="grid-template-columns:1fr 1fr">'+t.map(function(x){return '<div'+(x.res==='yes'?' class="hit"':'')+'><span>'+esc(x.name)+'</span><span>'+(x.res==='pass'?'Skipped':x.ans===null||x.ans===undefined?'–':Number(x.ans).toFixed(1)+'s')+'</span></div>';}).join('')+'</div>':t&&t.length?table(t.map(function(x){var ok=x.ans!==null&&x.ans!==undefined&&x.res!=='pass',d=ok?Math.round((x.ans-12)*10)/10:0;return [esc(x.name),x.res==='pass'?'Skipped':ok?Number(x.ans).toFixed(1)+'s':'Didn’t stop',ok?(d===0?'Spot on':Math.abs(d).toFixed(1)+'s too '+(d>0?'late':'early')):''];})):'<p>Check the TV for everyone’s times.</p>'];},
+function(){return ['Start with the parcel that isn’t on top of any other, then work up.','<div class="pair"><div>'+parcels()+'As you saw it</div><div>'+parcels(true)+'Order they went down</div></div>'+end('A covers D, F covers A, B covers F, E covers B and C covers E. That makes D, A, F, B, E, C, so F was third.')];},
+function(){return ['A mirror swaps left and right, so swap the hands back.','<div class="pair"><div>'+clockFace()+'In the mirror</div><div>'+clockFace(true)+'Real time, 3:50</div></div>'+end('The long hand moves from the 2 to the 10, which is 50 minutes. The short hand moves from just past 8 to just before 4.')];},
+function(){return ['Each line is one cracker, shared by the two people it joins.','<div class="pair" style="text-align:left;font-weight:500;align-items:center"><div>'+web()+'</div><div>'+list(['Pulls with 5 others','4 new people left','3 new people left','2 new people left','1 new person left','Already pulled with everyone'])+'</div></div>'+end('5 + 4 + 3 + 2 + 1 = 15')];},
+function(){var T='<b>True</b>',F='False';return ['Try each elf as the thief and count who’s telling the truth.',table([['Thief','Holly says “Jingle”','Jingle says “Not me”','Nutmeg says “Not me”','Truths'],['Holly',F,T,T,'2'],['Jingle',T,F,T,'2'],['Nutmeg',F,T,F,'1']],3)+end('Only one elf is truthful, so it has to be Nutmeg.')];},
+function(){return ['The numbers are spelled out inside the words.',table([['1','St<mark>one</mark>'],['2','Ne<mark>two</mark>rk'],['8','Fr<mark>eight</mark>'],['9','Ca<mark>nine</mark>'],['10','Of<mark>ten</mark>']])];},
+function(){return ['Consonants cost £1 each. Vowels cost £2 each.',table([['Word','Consonants','Vowels','Price'],['BELL','3 × £1','1 × £2','£5'],['STAR','3 × £1','1 × £2','£5'],['ANGEL','3 × £1','2 × £2','£7'],['CANDLE','4 × £1','2 × £2','£8'],['REINDEER','4 × £1','4 × £2','£12']],5)+end('R, N, D, R = £4. E, I, E, E = £8. £4 + £8 = £12.')];},
+function(){return ['Both sets balance a turkey, so they weigh the same as each other.','<p>1. Put the two sets side by side:</p>'+chips([['Pudding','Pudding','Pie','='],['Pudding','Pie','Pie','Pie','Pie']])+'<p>2. Take one pudding and one pie off both:</p>'+chips([['Pudding','=','Pie','Pie','Pie']])+'<p>3. A turkey is a pudding and 4 pies. Swap the pudding for 3 pies.</p>'+end('3 + 4 = 7 pies')];},
+function(){return ['Spell out each day’s number and count its letters.','<div class="count">'+'ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN TWELVE'.split(' ').map(function(w){return '<div'+(w==='TWELVE'?' class="hit"':'')+'><span>'+w+'</span><span>'+w.length+'</span></div>';}).join('')+'</div>'+end('T-W-E-L-V-E has 6 letters.')];}
+];
+function working(i,t){var w=WORK[i](t);return '<div class="vis wrk"><p class="why">'+w[0]+'</p>'+w[1]+'</div>';}
+function cracker(t,tv){var n=t.length;return '<div class="crk" style="font-size:'+(tv?(n<9?13:n<16?8:5)+'vh':'26px')+'">'+esc(t)+'</div>';}
 var Q=[
-{n:'Snow joke',k:'tap',t:30,q:'One of these snowmen isn’t like the others. Tap him.',c:24,a:15,cell:function(i){return snowman(i===15);},s:'Third row down, fourth along',w:'His carrot points the other way.'},
-{n:'Blink and miss it',k:'choice',t:20,peek:8,peekQ:'Memorise what’s under the tree. It’s about to vanish.',pv:items,q:'Which of these was NOT under the tree?',o:['Drum','Orange','Bell','Football','Robot','Candle'],a:3,w:'There was never a football.'},
-{n:'Lost in the post',k:'text',t:40,q:'Four letters have gone missing from the alphabet. Rearrange them to make something you’d ride in the snow.',v:function(){return '<div class="alpha">'+'ABCFGHIJKMNOPQRTUVWXYZ'.split('').map(function(l){return '<span>'+l+'</span>';}).join('')+'</div>';},a:['sled'],s:'SLED',w:'D, E, L and S are missing.'},
-{n:'Knock twice',k:'number',t:40,q:'An advent calendar has doors numbered 1 to 24. How many times is the digit 2 printed on it?',a:8,w:'2, 12, 20, 21, 23 and 24 have one each. 22 has two.'},
-{n:'Elf mail',k:'text',t:45,q:'An elf writes SANTA as TBOUB. What has he written here?',v:function(){return '<div class="lines">SANTA → TBOUB<br>? → TMFJHI</div>';},a:['sleigh'],s:'SLEIGH',w:'Every letter has moved one place along the alphabet.'},
-{n:'Frozen lake',k:'choice',t:35,q:'Signs stand at the edge of a lake, written in capitals. Which one reads exactly the same in its upside-down reflection?',v:function(){return '<div class="lines">SNOW<br>COOKIE<br>HOLLY<br>TOAST</div>';},o:['SNOW','COOKIE','HOLLY','TOAST'],a:1,w:'C, O, K, I and E all look the same flipped top to bottom.'},
-{n:'Hide and seek',k:'text',t:45,q:'A Christmas decoration is hiding in this sentence. What is it?',v:function(){return '<div class="lines">Uncle Martin selfies his way through every party.</div>';},a:['tinsel'],s:'TINSEL',w:'Uncle Mar-TIN SEL-fies.'},
-{n:'Midnight strikes',k:'stop',t:35,q:'Start the clock on your phone, then stop it at exactly 12 seconds. The numbers disappear after 4.',a:12,s:'12.0 seconds',w:'Anything within a second and a half was safe.'},
-{n:'Under the pile',k:'choice',t:35,q:'Six parcels were put down one at a time. Which was put down third?',v:parcels,o:['A','B','C','D','E','F'],a:5,w:'The order was D, A, F, B, E, C.'},
-{n:'Mirror, mirror',k:'choice',t:40,q:'Santa sees this clock in a mirror. What’s the real time?',v:clockFace,o:['8:10','3:50','4:50','3:40'],a:1,w:'The mirror shows 8:10. Flip it left to right and it’s 3:50.'},
-{n:'Snap happy',k:'number',t:45,q:'Six people each pull one cracker with every other person. How many crackers do they need?',a:15,w:'5 + 4 + 3 + 2 + 1. Each cracker is shared by two people.'},
-{n:'The mince pie thief',k:'choice',t:50,q:'One elf ate the mince pie. Only one of the three is telling the truth. Who ate it?',v:function(){return '<p><b>Holly:</b> “Jingle ate it.”</p><br><p><b>Jingle:</b> “I didn’t eat it.”</p><br><p><b>Nutmeg:</b> “I didn’t eat it.”</p>';},o:['Holly','Jingle','Nutmeg'],a:2,w:'If it was Holly or Jingle, two of them would be telling the truth.'},
-{n:'Secret numbers',k:'order',t:55,q:'Each word is hiding a number. Tap them in order, smallest number first.',o:['Freight','Often','Stone','Canine','Network'],a:[2,4,0,3,1],s:'Stone, Network, Freight, Canine, Often',w:'st-ONE, ne-TWO-rk, fr-EIGHT, ca-NINE, of-TEN.'},
-{n:'The elf shop',k:'number',t:60,q:'The elves price everything by the same rule. How many pounds is a REINDEER?',v:function(){return '<div class="lines">BELL £5<br>STAR £5<br>ANGEL £7<br>CANDLE £8<br>REINDEER £?</div>';},a:12,s:'£12',w:'Consonants cost £1 and vowels cost £2.'},
-{n:'A weighty matter',k:'number',t:60,q:'How many pies would balance one turkey?',v:function(){return chips([['Turkey','=','Pudding','Pudding','Pie'],['Turkey','=','Pudding','Pie','Pie','Pie','Pie']]);},a:7,w:'Compare the two: a pudding weighs 3 pies, so a turkey is 3 + 4.'},
-{n:'The last cracker',k:'number',t:60,q:'For the twelve days of Christmas, each day’s present has a number on its tag. What’s on the twelfth?',v:function(){return '<div class="lines">3 &nbsp; 3 &nbsp; 5 &nbsp; 4<br>4 &nbsp; 3 &nbsp; 5 &nbsp; 5<br>4 &nbsp; 3 &nbsp; 6 &nbsp; ?</div>';},a:6,w:'Count the letters: ONE is 3, TWO is 3, THREE is 5… and TWELVE is 6.'}
+{n:'Snow joke',k:'tap',t:30,q:'One of these snowmen isn’t like the others. Tap him.',c:24,a:15,cell:function(i){return snowman(i===15);},s:'Row 3, fourth along'},
+{n:'Blink and miss it',k:'choice',t:20,peek:8,peekQ:'Memorise what’s under the tree. It’s about to vanish.',pv:items,q:'Which of these was NOT under the tree?',o:['Drum','Orange','Bell','Football','Robot','Candle'],a:3},
+{n:'Lost in the post',k:'text',t:40,q:'Four letters have gone missing from the alphabet. Rearrange them to make something you’d ride in the snow.',v:function(){return '<div class="alpha">'+'ABCFGHIJKMNOPQRTUVWXYZ'.split('').map(function(l){return '<span>'+l+'</span>';}).join('')+'</div>';},a:['sled'],s:'SLED'},
+{n:'Knock twice',k:'number',t:40,q:'An advent calendar has doors numbered 1 to 24. How many times is the digit 2 printed on it?',a:8},
+{n:'Elf mail',k:'text',t:45,q:'An elf writes SANTA as TBOUB. What has he written here?',v:function(){return '<div class="lines">SANTA → TBOUB<br>? → TMFJHI</div>';},a:['sleigh'],s:'SLEIGH'},
+{n:'Frozen lake',k:'choice',t:35,q:'Signs stand at the edge of a lake, written in capitals. Which one reads exactly the same in its upside-down reflection?',v:function(){return '<div class="lines">SNOW<br>COOKIE<br>HOLLY<br>TOAST</div>';},o:['SNOW','COOKIE','HOLLY','TOAST'],a:1},
+{n:'Hide and seek',k:'text',t:45,q:'A Christmas decoration is hiding in this sentence. What is it?',v:function(){return '<div class="lines">Uncle Martin selfies his way through every party.</div>';},a:['tinsel'],s:'TINSEL'},
+{n:'Midnight strikes',k:'stop',t:35,q:'Start the clock on your phone, then stop it at exactly 12 seconds. The numbers disappear after 4.',a:12,s:'12.0 seconds'},
+{n:'Under the pile',k:'choice',t:35,q:'Six parcels were put down one at a time. Which was put down third?',v:parcels,o:['A','B','C','D','E','F'],a:5},
+{n:'Mirror, mirror',k:'choice',t:40,q:'Santa sees this clock in a mirror. What’s the real time?',v:clockFace,o:['8:10','3:50','4:50','3:40'],a:1},
+{n:'Snap happy',k:'number',t:45,q:'Six people each pull one cracker with every other person. How many crackers do they need?',a:15},
+{n:'The mince pie thief',k:'choice',t:50,q:'One elf ate the mince pie. Only one of the three is telling the truth. Who ate it?',v:function(){return '<p><b>Holly:</b> “Jingle ate it.”</p><br><p><b>Jingle:</b> “I didn’t eat it.”</p><br><p><b>Nutmeg:</b> “I didn’t eat it.”</p>';},o:['Holly','Jingle','Nutmeg'],a:2},
+{n:'Secret numbers',k:'order',t:55,q:'Each word is hiding a number. Tap them in order, smallest number first.',o:['Freight','Often','Stone','Canine','Network'],a:[2,4,0,3,1],s:'Stone, Network, Freight, Canine, Often'},
+{n:'The elf shop',k:'number',t:60,q:'The elves price everything by the same rule. How many pounds is a REINDEER?',v:function(){return '<div class="lines">BELL £5<br>STAR £5<br>ANGEL £7<br>CANDLE £8<br>REINDEER £?</div>';},a:12,s:'£12'},
+{n:'A weighty matter',k:'number',t:60,q:'How many pies would balance one turkey?',v:function(){return chips([['Turkey','=','Pudding','Pudding','Pie'],['Turkey','=','Pudding','Pie','Pie','Pie','Pie']]);},a:7},
+{n:'The last cracker',k:'number',t:60,q:'For the twelve days of Christmas, each day’s present has a number on its tag. What’s on the twelfth?',v:function(){return '<div class="lines">3 &nbsp; 3 &nbsp; 5 &nbsp; 4<br>4 &nbsp; 3 &nbsp; 5 &nbsp; 5<br>4 &nbsp; 3 &nbsp; 6 &nbsp; ?</div>';},a:6}
 ];
 function answerText(q){return q.s||(q.o?q.o[q.a]:String(q.a));}
 function isRight(q,v){
@@ -223,7 +282,7 @@ function startTV(){
   function fresh(){return {code:rid(4),phase:'lobby',qi:-1,lives:3,host:null,teams:[],ends:0,at:Date.now()};}
   if(!G||!G.teams||Date.now()-G.at>6*3600e3)G=fresh();
   var link=Link(ROOT+G.code+'/p',ROOT+G.code+'/tv',onMsg);
-  app.innerHTML='<div class="tv"><header><div class="big" id="ttl"></div><div class="clock" id="clk" hidden></div></header><div id="main"></div><div class="teams" id="teams"></div><div class="ladder" id="lad"></div><div class="ctl"><span id="stat"></span><span><button class="quiet" id="snd">Sound off</button><button class="quiet" id="new">New game</button><button id="next"></button></span></div></div>';
+  app.innerHTML='<div class="tv"><header><div class="big" id="ttl"></div><div class="clock" id="clk" hidden></div></header><div id="main"></div><div class="foot"><div class="teams" id="teams"></div><div class="ladder" id="lad"></div><div class="ctl"><span id="stat"></span><span><button class="quiet" id="snd">Sound off</button><button class="quiet" id="new">New game</button><button id="next"></button></span></div></div></div>';
   function team(id){return G.teams.filter(function(t){return t.id===id;})[0];}
   function onMsg(m){
     if(!m||typeof m.id!=='string'||m.id.length>20)return;
@@ -284,20 +343,20 @@ function startTV(){
       $('#ttl').textContent=q&&ph!=='end'?(G.qi+1)+'. '+q.n:'Last Cracker Standing';
       if(ph==='lobby'){
         var base=location.href.split('#')[0],pic=/^http/.test(base)?qr(base+'#'+G.code):null;
-        M.innerHTML='<div class="lobby">'+(pic?'<div class="qr">'+pic+'</div>':'<div class="vis">This page needs to be online for phones to join.</div>')+'<div><h2>Scan to join, or go to</h2><p class="sub" style="overflow-wrap:anywhere"><b>'+esc(base.replace(/^https?:\/\//,''))+'</b> and enter</p><div class="code">'+G.code+'</div><p class="sub">'+(G.host?'A phone is running the show.':'Tick “run the show” on one phone, or use the buttons below.')+' Each team gets '+G.lives+(G.lives===1?' bauble.':' baubles.')+'</p><p class="warn sub" id="need" hidden>No teams yet. Scan the code with a different phone, or open this page there and type '+G.code+', then pick a team name.</p></div></div>';
+        M.innerHTML='<div class="lobby">'+(pic?'<div class="qr">'+pic+'</div>':'<div class="vis">This page needs to be online for phones to join.</div>')+'<div><h2>Scan to join, or go to</h2><p class="sub" style="overflow-wrap:anywhere"><b>'+esc(base.replace(/^https?:\/\//,''))+'</b> and enter</p><div class="crk code">'+G.code+'</div><p class="sub">'+(G.host?'A phone is running the show.':'Tick “run the show” on one phone, or use the buttons below.')+' Each team gets '+G.lives+(G.lives===1?' bauble.':' baubles.')+'</p><p class="warn sub" id="need" hidden>No teams yet. Scan the code with a different phone, or open this page there and type '+G.code+', then pick a team name.</p></div></div>';
       }else if(ph==='rules'){
-        M.innerHTML='<div style="width:100%"><h2>Sixteen crackers. Each one harder than the last.</h2><div class="rules"><div><b>Get it wrong</b>and you smash a bauble. Lose them all and you’re out in the snow.</div><div><b>One mince pie each</b>Eat it to skip a cracker safely. You can’t use it on the last one.</div><div><b>All wrong?</b>If no team left in gets it right, nobody loses a bauble.</div></div></div>';
+        M.innerHTML='<div class="solo"><h2>Sixteen crackers. Each one harder than the last.</h2><div class="rules"><div><b>Get it wrong</b><span>You smash a bauble. Lose them all and you’re out in the snow.</span></div><div><b>One mince pie each</b><span>Eat it to skip a cracker safely. You can’t use it on the last one.</span></div><div><b>All wrong?</b><span>If no team left in gets it right, nobody loses a bauble.</span></div></div></div>';
       }else if(ph==='peek'){
-        M.innerHTML='<div class="two"><h2>'+q.peekQ+'</h2><div class="vis">'+q.pv()+'</div></div>';
+        M.innerHTML='<div class="two"><div class="say"><h2>'+q.peekQ+'</h2></div><div class="vis">'+q.pv()+'</div></div>';
       }else if(ph==='ask'){
         var v=q.k==='tap'?'<div class="grid">'+cells(q)+'</div>':q.v?q.v():'';
-        M.innerHTML=v?'<div class="two"><h2>'+q.q+'</h2>'+(q.k==='tap'?v:'<div class="vis">'+v+'</div>')+'</div>':'<div style="width:100%"><h2 style="font-size:7vh;max-width:75vw">'+q.q+'</h2>'+(q.o?'<div class="chips" style="font-size:4vh;justify-content:flex-start;margin-top:3vh">'+q.o.map(function(o){return '<span class="o">'+o+'</span>';}).join('')+'</div>':'')+'</div>';
+        M.innerHTML=v?'<div class="two"><div class="say"><h2>'+q.q+'</h2></div><div class="vis'+(q.k==='tap'?' dark':'')+'">'+v+'</div></div>':'<div class="solo"><h2 style="font-size:8vh;max-width:80vw">'+q.q+'</h2>'+(q.o?'<p class="names">'+q.o.map(function(o){return '<span>'+o+'</span>';}).join(' ')+'</p>':'')+'</div>';
       }else if(ph==='reveal'){
         var c=G.teams.filter(function(t){return t.res==='yes';}).length;
-        M.innerHTML='<div class="pop" style="width:100%"><h2 style="font-size:10vh;color:var(--gold)">'+esc(answerText(q))+'</h2><p class="sub" style="font-size:4.4vh">'+q.w+'</p><p class="sub">'+(c?c+' of '+G.teams.length+(G.teams.length===1?' team':' teams')+' cracked it.':'Nobody cracked it.')+(G.saved?' No team left in got it, so no baubles are lost.':'')+'</p></div>';
+        M.innerHTML='<div class="two"><div class="say">'+cracker(answerText(q),true)+'<p class="sub">'+(c?c+' of '+G.teams.length+(G.teams.length===1?' team':' teams')+' cracked it.':'Nobody cracked it.')+(G.saved?' No team left in got it, so no baubles are lost.':'')+'</p></div>'+working(G.qi,G.teams)+'</div>';
       }else{
         var r=ranked();
-        M.innerHTML='<div class="rank pop"><p class="sub">The last cracker standing is</p><h2>'+(r[0]?esc(r[0].name):'')+'</h2><ol>'+r.slice(0,10).map(function(t,i){return '<li>'+(i+1)+'. '+esc(t.name)+' – '+t.right+' cracked</li>';}).join('')+'</ol></div>';
+        M.innerHTML='<div class="rank"><div><h2>The last cracker standing</h2>'+(r[0]?'<div class="crk"'+(r[0].name.length>9?' style="font-size:6.5vh"':'')+'>'+esc(r[0].name)+'</div>':'')+'</div><ol>'+r.slice(0,10).map(function(t,i){return '<li><span>'+(i+1)+'. '+esc(t.name)+'</span><span>'+t.right+' cracked</span></li>';}).join('')+'</ol></div>';
       }
       $('#next').textContent={lobby:'Start the show',rules:'First cracker',peek:'Memorise…',ask:'Stop the clock',reveal:G.qi>=Q.length-1?'Crown the winner':'Next cracker',end:'Play again'}[ph];
       $('#lad').innerHTML=Q.map(function(_,i){return '<i class="'+(i<G.qi||ph==='end'?'done':i===G.qi?'now':'')+'"></i>';}).join('');
@@ -308,8 +367,11 @@ function startTV(){
       return '<span class="team '+cl+(t.b?'':' out')+'">'+esc(t.name)+(ph==='reveal'&&t.res==='pass'?' (mince pie)':'')+(t.b?'<span class="baubles">'+b+'</span>':'&nbsp; in the snow')+'</span>';
     }).join('');
     if(ph==='end')h='';
-    if(h!==lastTeams){lastTeams=h;$('#teams').innerHTML=h;}
+    if(h!==lastTeams){lastTeams=h;$('#teams').innerHTML=h;$('#teams').className='teams'+(G.teams.length>8?' many':'');}
+    fit();
   }
+  function fit(){var v=$('.tv .vis');if(!v||innerWidth<=700)return;var z=1,k=v.children;while(v.scrollHeight>v.clientHeight+1&&z>.7){z-=.03;for(var i=0;i<k.length;i++)k[i].style.zoom=z;}}
+  addEventListener('resize',fit);
   function cells(q){var s='';for(var i=0;i<q.c;i++)s+='<div>'+q.cell(i)+'</div>';return s;}
   $('#next').onclick=next;
   $('#new').onclick=function(){if(this.dataset.sure){save(KEY,null);location.reload();}else{this.dataset.sure=1;this.textContent='Sure? Press again';var b=this;setTimeout(function(){b.dataset.sure='';b.textContent='New game';},4000);}};
@@ -372,8 +434,9 @@ function startPhone(code){
       else if(did)h+='<h1>Locked in</h1><p>Waiting for the other teams.</p>';
       else h+='<h2>'+q.q+'</h2>'+(q.v?'<div class="vis">'+q.v()+'</div>':'')+control(q)+(t[3]&&t[2]&&S.q<Q.length-1?'<button class="quiet wide" id="ps" style="margin-top:14px">Eat the mince pie and skip</button>':'')+(t[2]?'':'<p class="note" style="margin-top:14px">You’re out in the snow, but you can still play along.</p>');
     }else if(ph==='reveal'){
-      if(!t)h+='<h2>'+esc(answerText(q))+'</h2><p>'+q.w+'</p>';
-      else{var y=t[5]==='yes',p=t[5]==='pass';h+='<div class="verdict '+(y?'yes':p?'':'no')+'"><div class="big">'+(y?'Cracked it!':p?'Safely skipped':'Not this time')+'</div><p>'+(y||p?'The answer was ':'It was ')+esc(answerText(q))+'.'+(!y&&!p&&S.sv?' Nobody left in got it, so no bauble lost.':!y&&!p&&!t[2]?' You’re out in the snow, but keep playing along.':'')+'</p></div>';}
+      if(t){var y=t[5]==='yes',p=t[5]==='pass';h+='<div class="verdict '+(y?'yes':p?'':'no')+'"><div class="big">'+(y?'Cracked it!':p?'Safely skipped':'Not this time')+'</div><p>The answer is <b>'+esc(answerText(q))+'</b>.'+(!y&&!p&&S.sv?' Nobody left in got it, so no bauble lost.':!y&&!p&&!t[2]?' You’re out in the snow, but keep playing along.':'')+'</p></div>';}
+      else h+='<h2>'+esc(answerText(q))+'</h2>';
+      var mn=mine[S.q];h+=working(S.q,t&&(mn||t[5]==='pass')?[{name:t[1],ans:mn?mn.v:null,res:t[5]}]:null);
     }else h+='<div class="verdict '+(S.win===id?'yes':'')+'"><div class="big">'+(S.win===id?'You won!':'That’s the show')+'</div><p>'+(t?'You cracked '+t[6]+' of '+Q.length+'.':'')+'</p></div>';
     h+='</div>';
     if(host)h+=hostbar(ph);
